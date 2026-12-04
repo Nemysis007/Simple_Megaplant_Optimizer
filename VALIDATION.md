@@ -1,5 +1,16 @@
 # Validation and release checklist
 
+## 1.0.1 release preparation — 2026-12-04
+
+- Version metadata updated to 1.0.1, beta flag removed, and documentation/support URLs added. Runtime C++ source is unchanged from 0.1.0.
+- Fresh UE 5.7.4 Win64 BuildPlugin: SUCCESS for UnrealEditor Development, UnrealGame Development, and UnrealGame Shipping using Visual Studio 2022 toolchain 14.44.35229 and Windows SDK 10.0.22621.0.
+- The owner reports no bug reports received since the beta. This does not verify the outstanding runtime cases below.
+- Fresh UE 5.8.4 (changelist 58902052) Win64 BuildPlugin: SUCCESS for UnrealEditor Development, UnrealGame Development, and UnrealGame Shipping with the same runtime source, toolchain 14.44.35229 and Windows SDK 10.0.22621.0. No C++ compatibility changes were needed.
+- On 2026-12-04, the owner confirmed successful project building and standalone operation in the copied UE 5.8 MegaPlantOP demo, reduced game-thread load with caching, and working off/on console toggles. Its runtime source was hash-verified against the repository and both binary packages. The tested project retains 0.1.0 metadata; 1.0.1 changes version/documentation metadata, not runtime code.
+- The owner observed approximately 11 ms in the UE 5.7 scene versus 25 ms in UE 5.8 for a draw-related timing. The exact metric and cause have not been established; this is not a controlled benchmark or evidence of a cache regression. Configuration/engine comparisons remain separate work.
+- Standalone Editor-launched testing does not establish packaged-game runtime correctness; that and the edge cases below remain unverified.
+- Fab submission is being prepared; no Fab approval or publication is claimed.
+
 ## Extraction
 
 - Extracted from the existing UE 5.7 MinimapSystem bounds-cache implementation on 2026-10-30.

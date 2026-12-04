@@ -1,14 +1,16 @@
 {
     "FileVersion": 3,
-    "Version": 1,
-    "VersionName": "0.1.0",
+    "Version": 2,
+    "VersionName": "1.0.1",
     "FriendlyName": "Mega Plants Bounds Cache",
     "Description": "Runtime aggregate bounds caching for stationary CPU-instanced skinned foliage using UE 5.7 Dynamic Wind.",
     "Category": "Rendering",
     "CreatedBy": "MaJa Productions Ltd",
+    "DocsURL": "https://github.com/Nemysis007/Simple_Megaplant_Optimizer#readme",
+    "SupportURL": "https://discord.gg/ehVhy7Fxh",
     "EngineVersion": "5.7.0",
     "CanContainContent": false,
-    "IsBetaVersion": true,
+    "IsBetaVersion": false,
     "Installed": false,
     "Modules": [
         { "Name": "MegaPlantsBoundsCache", "Type": "Runtime", "LoadingPhase": "Default" }

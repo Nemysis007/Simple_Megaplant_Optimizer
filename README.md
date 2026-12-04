@@ -1,6 +1,6 @@
 # Simple Megaplant Optimizer — Mega Plants Bounds Cache
 
-[Download v0.1.0 for UE 5.7 Win64](https://github.com/Nemysis007/Simple_Megaplant_Optimizer/releases/tag/v0.1.0). The plugin appears in Unreal Editor as **Mega Plants Bounds Cache**; keep the installed folder name `MegaPlantsBoundsCache`.
+Plugin version: **1.0.1**. [Published downloads and release notes](https://github.com/Nemysis007/Simple_Megaplant_Optimizer/releases). The plugin appears in Unreal Editor as **Mega Plants Bounds Cache**; keep the installed folder name `MegaPlantsBoundsCache`.
 
 A UE 5.7 runtime plugin that caches aggregate bounds for stationary CPU-instanced skinned foliage driven by Dynamic Wind. It avoids repeating the per-instance aggregate bounds calculation while the component's placement is unchanged. Wind continues to animate; component ticks are not disabled.
 
@@ -10,7 +10,7 @@ Having trouble or want to share feedback? [Join the Discord community](https://d
 
 ## Requirements and scope
 
-- Unreal Engine 5.7. Other engine versions have not been validated.
+- Unreal Engine 5.7 and 5.8 on Win64. Separate precompiled downloads are provided for each engine version, built with UE 5.7.4 and 5.8.4. Choose the ZIP matching your engine; see VALIDATION.md for testing scope.
 - PCG is a declared plugin dependency for generation lifecycle callbacks.
 - Foliage must use `UInstancedSkinnedMeshComponent` with an enabled `UDynamicWindData` provider (or subclass). Dynamic Wind must already be enabled/configured by the project using those assets; this plugin detects it without linking against the DynamicWind module or loading its assets.
 - Runtime game/PIE worlds with rendering. Dedicated servers and the non-playing editor world are excluded.
@@ -22,6 +22,7 @@ This does not offload wind calculations to a CPU worker, change navigation setti
 
 1. Close Unreal Editor and copy this folder to `<YourProject>/Plugins/MegaPlantsBoundsCache`.
 2. Install the C++ toolchain required by your UE 5.7 installation. For a C++ project, regenerate project files and build its Editor target. For a Blueprint-only project, either add a C++ class to create a build target or use a precompiled plugin release that matches your engine/platform.
+   The source is shared by UE 5.7 and 5.8. When building it for 5.8, set the descriptor's `EngineVersion` to `5.8.0` and use the UE 5.8 toolchain. The UE 5.8 binary ZIP already contains the matching descriptor.
 3. Open the project, enable **Mega Plants Bounds Cache** under Edit > Plugins if necessary, and restart when prompted.
 4. Open **Project Settings > Plugins > Mega Plants Bounds Cache**.
 5. Enable **Cache Foliage Bounds**. Start with **Foliage Bounds Padding = 200 cm**.
